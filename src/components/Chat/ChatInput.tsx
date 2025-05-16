@@ -129,6 +129,8 @@ import ChatLine from "@/components/Chat/ChatLine";
 import { createChat } from "@/actions/create-chat";
 import { getMessagesByChatId } from "@/actions/get-messages-by-chatid";
 import { useChatStore } from "@/store/ChatStore";
+import { AI_PROVIDERS } from "@/types/ai-providers";
+import { useProviderModelStore } from "@/store/ProviderModelStore";
 import OpenAIIcon from "@/icons/svg/open-ai.svg";
 import Spinner from "@/components/Spinner";
 
@@ -154,6 +156,12 @@ function ChatInput() {
     setInput,
     setMessages,
   } = useChat();
+
+  // Provider/model state from store
+  const provider = useProviderModelStore((s) => s.provider);
+  const setProvider = useProviderModelStore((s) => s.setProvider);
+  const model = useProviderModelStore((s) => s.model);
+  const setModel = useProviderModelStore((s) => s.setModel);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -236,25 +244,44 @@ function ChatInput() {
           </>
         )}
       </div>
-      <div className="p-4 bg-white h-[56px] absolute bottom-0 w-full">
+      <div className="p-2 sm:p-4 bg-white min-h-[56px] absolute bottom-0 w-[58%] border-t border-gray-200 z-10">
         <form
-          className="h-full items-center flex gap-4"
+          className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 h-auto"
           onSubmit={(...allParams) => {
             newChatInitiated.current = true;
             handleSubmit(...allParams);
           }}
         >
-          <div className="h-full flex items-center w-full">
-            <FormItem className=" w-full">
+          <div className="flex-1 flex items-center w-full">
+            <FormItem className="w-full">
               <Input
                 placeholder="Enter your prompt"
                 value={input}
                 onChange={handleInputChange}
+                className="w-full text-base text-center sm:text-left"
               />
             </FormItem>
           </div>
-          <div className="h-full flex items-center">
-            <Button disabled={isLoading} type="submit">
+          <div className="flex items-center gap-2 w-full sm:w-auto max-w-full sm:max-w-[160px]">
+            <label className="text-xs font-medium" htmlFor="model-select">
+              Model:
+            </label>
+            <select
+              id="model-select"
+              title="AI Model"
+              className="border rounded px-2 py-1 w-full sm:w-auto text-xs max-w-full sm:max-w-[90px]"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+            >
+              {AI_PROVIDERS.find((p) => p.value === provider)?.models.map((m) => (
+                <option key={m.value} value={m.value}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center w-full sm:w-auto">
+            <Button disabled={isLoading} type="submit" className="w-full sm:w-auto">
               {!isLoading ? (
                 "Submit"
               ) : (

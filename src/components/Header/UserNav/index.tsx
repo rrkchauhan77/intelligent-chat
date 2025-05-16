@@ -14,13 +14,15 @@ import { ROOT } from "@/routes";
 import { getInitials } from "@/utils/strings";
 import SettingsMenuItem from "@/containers/Settings/SettingsMenuItem";
 import ShareBtn from "../UserNavShareBtn";
+import ProviderDropdown from "./ProviderDropdown";
 
 export async function UserNav() {
   const session = await auth();
 
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-4 items-center">
       <ShareBtn />
+      <ProviderDropdown className="min-w-[140px]" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button

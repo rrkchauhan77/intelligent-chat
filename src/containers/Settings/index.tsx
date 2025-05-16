@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import GeneralTab from "./tabs/General";
 import DataControlTab from "./tabs/DataControl";
 import SecurityTab from "./tabs/Security";
+import AddApiKeys from "./tabs/AddKeys";
 
 const Settings = () => {
   const [selectedTab, setSelectedTab] = React.useState("general");
@@ -21,6 +22,15 @@ const Settings = () => {
           onClick={() => setSelectedTab("general")}
         >
           General
+        </span>
+        <span
+          className={cn(
+            "cursor-pointer",
+            selectedTab === "addApiKeys" && "font-semibold text-primary"
+          )}
+          onClick={() => setSelectedTab("addApiKeys")}
+        >
+          Add Api Keys
         </span>
         <span
           className={cn(
@@ -43,6 +53,7 @@ const Settings = () => {
       </nav>
       <div className="flex-1 flex-col spacing-y-6">
         {selectedTab === "general" && <GeneralTab />}
+        {selectedTab === "addApiKeys" && <AddApiKeys />}
         {selectedTab === "data_control" && <DataControlTab />}
         {selectedTab === "security" && <SecurityTab />}
       </div>
